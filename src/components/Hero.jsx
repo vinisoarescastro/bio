@@ -6,16 +6,16 @@ import Profile from './Profile'
  */
 export default function Hero({ profile }) {
   return (
-    <section className="flex flex-col items-center gap-6 text-center">
+    <section className="flex flex-col items-center gap-1.5 text-center">
       <Profile name={profile.name} photoUrl={profile.photoUrl} />
 
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
-        className="flex flex-col items-center gap-3"
+        className="flex flex-col items-center gap-1.5"
       >
-        <div className="flex flex-col items-center gap-1.5">
+        <div className="flex flex-col items-center gap-0.5">
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             {profile.name}
           </h1>
