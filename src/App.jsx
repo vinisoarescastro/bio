@@ -11,16 +11,16 @@ function App() {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-white">
+    <div className="relative isolate min-h-screen overflow-x-hidden bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-white">
       {/* Grid sutil, esmaecendo em direção ao rodapé */}
       <div className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-20 h-[700px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
-      {/* Degradê azul discreto, apenas um toque de cor no topo */}
-      <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[32rem] w-[50rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.12),transparent_70%)] dark:bg-[radial-gradient(closest-side,rgba(59,130,246,0.16),transparent_70%)]" />
+      {/* Degradê azul discreto, esmaecendo do topo para transparente */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] bg-[linear-gradient(to_bottom,rgba(37,99,235,0.14),transparent)] dark:bg-[linear-gradient(to_bottom,rgba(59,130,246,0.18),transparent)]" />
 
       <Header theme={theme} onToggleTheme={toggleTheme} />
 
-      <main className="mx-auto flex w-full max-w-md flex-col items-center gap-12 px-6 pb-16 pt-32 sm:px-8">
+      <main className="mx-auto flex w-full max-w-md flex-col items-center gap-12 px-6 pb-0 pt-20 sm:px-8">
         <Hero profile={profile} />
 
         <div className="flex w-full flex-col gap-2.5">

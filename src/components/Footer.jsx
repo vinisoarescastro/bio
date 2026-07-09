@@ -5,7 +5,7 @@ export default function Footer({ name }) {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="pb-10 pt-2 text-center text-xs text-slate-400 dark:text-slate-600">
+    <footer className="pb-10 pt-0 text-center text-xs text-slate-400 dark:text-slate-600">
       © {year} {name}. Todos os direitos reservados.
     </footer>
   )

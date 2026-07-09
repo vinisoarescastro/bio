@@ -17,9 +17,9 @@ export const profile = {
 }
 
 export const mainAction = {
-  title: 'Conheça o Núcleo de Dados',
+  title: 'Da campanha ao mandato',
   description:
-    'Soluções inteligentes para campanhas, mandatos e inteligência territorial.',
+    'Dados que orientam decisões antes e depois da eleição.',
   url: 'https://nucleodedados.com/',
   // Cor do ícone do card: 'blue' | 'green' | 'yellow'
   color: 'blue',
@@ -30,13 +30,15 @@ export const contact = {
     // Apenas números, com código do país (ex: 55 11 91234-5678 -> 5511912345678)
     number: '5562997005796',
     message: 'Olá! Vim através da sua página e gostaria de falar com você.',
-    title: 'Fale comigo pelo WhatsApp',
+    title: 'Me chama no WhatsApp',
+    description: 'Fica à vontade, bora bater um papo.',
     // Cor do ícone do card: 'blue' | 'green' | 'yellow'
     color: 'green',
   },
   email: {
     address: 'contato@nucleodedados.com',
-    title: 'Enviar um e-mail',
+    title: 'Prefere e-mail?',
+    description: 'Fica à vontade, também respondo por aqui.',
     // Cor do ícone do card: 'blue' | 'green' | 'yellow'
     color: 'yellow',
   },

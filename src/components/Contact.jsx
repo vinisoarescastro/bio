@@ -10,6 +10,7 @@ const buttons = [
     getHref: getWhatsappUrl,
     external: true,
     title: contact.whatsapp.title,
+    description: contact.whatsapp.description,
     color: contact.whatsapp.color,
   },
   {
@@ -18,6 +19,7 @@ const buttons = [
     getHref: getEmailUrl,
     external: false,
     title: contact.email.title,
+    description: contact.email.description,
     color: contact.email.color,
   },
 ]
@@ -28,13 +30,14 @@ const buttons = [
 export default function Contact() {
   return (
     <>
-      {buttons.map(({ key, title, icon, getHref, external, color }, index) => (
+      {buttons.map(({ key, title, description, icon, getHref, external, color }, index) => (
         <LinkButton
           key={key}
           href={getHref()}
           external={external}
           icon={icon}
           title={title}
+          description={description}
           color={color}
           delay={index * 0.08}
         />

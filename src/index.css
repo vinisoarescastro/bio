@@ -43,17 +43,71 @@ button:focus-visible {
   border-radius: 999px;
 }
 
-/* Grid sutil de 24x24px usado no plano de fundo da página */
+/* Grid sutil de 12x12px usado no plano de fundo da página */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px;
 }
 
 :root[data-theme='dark'] .bg-grid,
 .dark .bg-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+}
+
+/* Anel de borda animado dos cards — um brilho colorido percorre a borda
+   continuamente, usando a cor correspondente ao ícone de cada card. */
+@property --card-glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes card-glow-spin {
+  to {
+    --card-glow-angle: 360deg;
+  }
+}
+
+.card-glow {
+  --card-glow-color: var(--card-glow-light);
+  position: relative;
+}
+
+.dark .card-glow {
+  --card-glow-color: var(--card-glow-dark);
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--card-glow-angle),
+    transparent 0%,
+    var(--card-glow-color) 12%,
+    transparent 28%,
+    transparent 50%,
+    var(--card-glow-color) 62%,
+    transparent 78%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.85;
+  animation: card-glow-spin 5s linear infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-glow::before {
+    animation: none;
+  }
 }
