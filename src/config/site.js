@@ -29,7 +29,7 @@ export const contact = {
   whatsapp: {
     // Apenas números, com código do país (ex: 55 11 91234-5678 -> 5511912345678)
     number: '5562997005796',
-    message: 'Olá! Vim através da sua página e gostaria de falar com você.',
+    message: 'Oi, tudo bem? Estou vindo através do Instagram. Vamos conversar?',
     title: 'Me chama no WhatsApp',
     description: 'Fica à vontade, bora bater um papo.',
     // Cor do ícone do card: 'blue' | 'green' | 'yellow'
